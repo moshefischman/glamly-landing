@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glamly — Coming soon</title>
+<meta name="description" content="Glamly is coming soon. Something glamorous is on its way.">
+<meta name="theme-color" content="#0b0710">
+<meta property="og:title" content="Glamly — Coming soon">
+<meta property="og:description" content="Beauty, booked beautifully. Something glamorous is on its way.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://glamly.cloud/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f7d9a8'/%3E%3Cstop offset='1' stop-color='%23e9a6c3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b0710'/%3E%3Cpath d='M32 8 Q35 29 56 32 Q35 35 32 56 Q29 35 8 32 Q29 29 32 8Z' fill='url(%23g)'/%3E%3C/svg%3E">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/500-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/300.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/frank-ruhl-libre@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/heebo@5/300.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/heebo@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/heebo@5/500.css">
+
+<style>
+  :root {
+    --bg: #0b0710;
+    --ink: #f6eef4;
+    --muted: rgba(246, 238, 244, 0.64);
+    --faint: rgba(246, 238, 244, 0.38);
+    --gold-1: #fbe7c6;
+    --gold-2: #e8bb7a;
+    --gold-3: #c98f4f;
+    --rose: #eaa7c4;
+    --glass: rgba(255, 255, 255, 0.045);
+    --glass-line: rgba(255, 255, 255, 0.11);
+    --serif: "Cormorant Garamond", "Frank Ruhl Libre", Georgia, serif;
+    --sans: "Inter", "Heebo", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --track: 0.32em;
+  }
+  html[lang="he"] {
+    --serif: "Frank Ruhl Libre", "Cormorant Garamond", Georgia, serif;
+    --sans: "Heebo", "Inter", system-ui, sans-serif;
+    --track: 0.08em;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { min-height: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 300;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* ---------- Background layers ---------- */
+  .aurora {
+    position: fixed; inset: -10vmax; z-index: 0; overflow: hidden;
+    filter: blur(70px) saturate(140%);
+    opacity: 0.8;
+    pointer-events: none;
+  }
+  .blob {
+    position: absolute; border-radius: 50%;
+    mix-blend-mode: screen;
+    animation: drift 24s ease-in-out infinite alternate;
+  }
+  .b1 { width: 58vmax; height: 58vmax; left: -8vmax; top: -12vmax;
+        background: radial-gradient(circle, #7d2c80 0%, transparent 66%); }
+  .b2 { width: 46vmax; height: 46vmax; right: -4vmax; top: 18vh;
+        background: radial-gradient(circle, #c56a93 0%, transparent 66%);
+        animation-duration: 28s; animation-delay: -7s; }
+  .b3 { width: 52vmax; height: 52vmax; left: 26vw; bottom: -24vmax;
+        background: radial-gradient(circle, #b8864c 0%, transparent 64%);
+        animation-duration: 32s; animation-delay: -13s; }
+  .b4 { width: 34vmax; height: 34vmax; left: 48vw; top: -6vmax;
+        background: radial-gradient(circle, #3e2b8f 0%, transparent 66%);
+        animation-duration: 20s; animation-delay: -3s; }
+  @keyframes drift {
+    0%   { transform: translate(0, 0) scale(1) rotate(0deg); }
+    50%  { transform: translate(7vw, 5vh) scale(1.14) rotate(20deg); }
+    100% { transform: translate(-5vw, -6vh) scale(0.94) rotate(-10deg); }
+  }
+
+  .vignette {
+    position: fixed; inset: 0; z-index: 1; pointer-events: none;
+    background: radial-gradient(ellipse at 50% 45%, transparent 35%, rgba(5, 3, 8, 0.78) 100%);
+  }
+  .grain {
+    position: fixed; inset: 0; z-index: 2; pointer-events: none; opacity: 0.07;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  #sparkles { position: fixed; inset: 0; z-index: 3; pointer-events: none; }
+  .cursor-glow {
+    position: fixed; z-index: 3; pointer-events: none;
+    width: 520px; height: 520px; left: 0; top: 0;
+    margin: -260px 0 0 -260px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(234, 167, 196, 0.16) 0%, rgba(232, 187, 122, 0.07) 35%, transparent 70%);
+    mix-blend-mode: screen;
+    opacity: 0; transition: opacity 0.6s ease;
+  }
+  body.has-pointer .cursor-glow { opacity: 1; }
+
+  /* ---------- Layout ---------- */
+  .page {
+    position: relative; z-index: 4;
+    min-height: 100vh; min-height: 100svh;
+    display: flex; flex-direction: column;
+    padding: clamp(20px, 3.5vw, 40px) clamp(20px, 5vw, 64px);
+  }
+
+  header {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .brand {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 600; font-size: 1.35rem; letter-spacing: 0.04em;
+    color: var(--ink); text-decoration: none;
+  }
+  .brand svg { width: 22px; height: 22px; }
+
+  .langs {
+    display: inline-flex; gap: 4px; padding: 4px;
+    border: 1px solid var(--glass-line); border-radius: 999px;
+    background: var(--glass);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  }
+  .langs button {
+    font: 500 0.74rem/1 var(--sans); letter-spacing: 0.1em;
+    color: var(--muted); background: transparent; border: 0; cursor: pointer;
+    padding: 8px 12px; border-radius: 999px;
+    transition: color 0.3s, background 0.3s;
+  }
+  .langs button:hover { color: var(--ink); }
+  .langs button[aria-pressed="true"] {
+    color: #1a0f14;
+    background: linear-gradient(120deg, var(--gold-1), var(--gold-2));
+  }
+  .langs button:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 2px; }
+
+  main {
+    flex: 1;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    padding: clamp(40px, 8vh, 90px) 0;
+  }
+
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 12px;
+    padding: 9px 18px 9px 14px;
+    border: 1px solid var(--glass-line); border-radius: 999px;
+    background: var(--glass);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    font: 500 0.72rem/1 var(--sans);
+    letter-spacing: var(--track); text-transform: uppercase;
+    color: var(--gold-1);
+  }
+  html[dir="rtl"] .eyebrow { padding: 9px 14px 9px 18px; }
+  .pulse {
+    position: relative; width: 8px; height: 8px; border-radius: 50%;
+    background: var(--rose);
+    box-shadow: 0 0 12px var(--rose);
+  }
+  .pulse::after {
+    content: ""; position: absolute; inset: -6px; border-radius: 50%;
+    border: 1px solid var(--rose);
+    animation: ping 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+  @keyframes ping {
+    0% { transform: scale(0.4); opacity: 0.9; }
+    100% { transform: scale(1.8); opacity: 0; }
+  }
+
+  /* ---------- Wordmark ---------- */
+  .wordmark-wrap { position: relative; margin: clamp(18px, 4vh, 34px) 0 clamp(6px, 2vh, 16px); direction: ltr; }
+  .wordmark {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-weight: 500;
+    font-size: clamp(4.6rem, 17vw, 13rem);
+    line-height: 0.92;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    user-select: none;
+  }
+  .wordmark .ch {
+    display: inline-block;
+    padding: 0.04em 0.01em 0.2em;
+    margin-bottom: -0.2em;
+    background: linear-gradient(100deg,
+      var(--gold-3) 0%, var(--gold-1) 18%, #fff7ea 28%, var(--gold-2) 40%,
+      var(--rose) 58%, var(--gold-1) 74%, var(--gold-3) 100%);
+    background-size: 300% 100%;
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent;
+    animation:
+      rise 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) both,
+      shimmer 7s linear infinite;
+    animation-delay: calc(var(--i) * 90ms + 300ms), 0s;
+    filter: drop-shadow(0 6px 30px rgba(232, 187, 122, 0.18));
+  }
+  @keyframes rise {
+    0% { opacity: 0; transform: translateY(40px) rotateX(60deg); filter: blur(14px); }
+    100% { opacity: 1; transform: none; filter: drop-shadow(0 6px 30px rgba(232, 187, 122, 0.18)); }
+  }
+  @keyframes shimmer {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 300% 50%; }
+  }
+
+  .star {
+    position: absolute; width: clamp(26px, 4.5vw, 54px); height: auto;
+    right: -0.18em; top: 0.02em;
+    font-size: clamp(4.6rem, 17vw, 13rem);
+    animation: spin 9s linear infinite, twinkle 2.8s ease-in-out infinite;
+    filter: drop-shadow(0 0 14px rgba(251, 231, 198, 0.8));
+  }
+  .star.small {
+    width: clamp(12px, 2vw, 22px);
+    right: auto; left: -0.22em; top: auto; bottom: 0.12em;
+    animation-duration: 12s, 3.6s; animation-delay: 0s, -1.4s;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes twinkle { 0%, 100% { opacity: 1; scale: 1; } 50% { opacity: 0.55; scale: 0.78; } }
+
+  /* ---------- Copy ---------- */
+  .headline {
+    font-family: var(--serif);
+    font-style: italic; font-weight: 500;
+    font-size: clamp(1.5rem, 3.4vw, 2.5rem);
+    line-height: 1.2;
+    color: var(--ink);
+  }
+  html[lang="he"] .headline { font-style: normal; }
+  .sub {
+    max-width: 36rem;
+    margin-top: 18px;
+    font-size: clamp(0.98rem, 1.4vw, 1.1rem);
+    line-height: 1.7;
+    color: var(--muted);
+  }
+
+  /* ---------- Launch bar ---------- */
+  .launch { margin-top: clamp(30px, 5vh, 46px); width: min(380px, 80vw); }
+  .launch-label {
+    display: flex; justify-content: space-between; align-items: center;
+    font: 500 0.7rem/1 var(--sans); letter-spacing: var(--track); text-transform: uppercase;
+    color: var(--faint); margin-bottom: 12px;
+  }
+  .dots span {
+    display: inline-block; width: 4px; height: 4px; margin: 0 2px; border-radius: 50%;
+    background: var(--gold-2); animation: dot 1.4s ease-in-out infinite;
+  }
+  .dots span:nth-child(2) { animation-delay: 0.2s; }
+  .dots span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes dot { 0%, 100% { opacity: 0.2; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-3px); } }
+  .bar {
+    position: relative; height: 3px; border-radius: 3px; overflow: hidden;
+    background: rgba(255, 255, 255, 0.08);
+  }
+  .bar::before {
+    content: ""; position: absolute; inset: 0; width: 40%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, transparent, var(--gold-2), var(--rose), transparent);
+    animation: sweep 2.6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  }
+  @keyframes sweep { 0% { transform: translateX(-110%); } 100% { transform: translateX(260%); } }
+
+  /* ---------- Teasers ---------- */
+  .teasers {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
+    width: min(860px, 100%);
+    margin-top: clamp(44px, 8vh, 80px);
+    perspective: 900px;
+  }
+  .card {
+    position: relative; overflow: hidden;
+    padding: 26px 22px 24px;
+    border: 1px solid var(--glass-line); border-radius: 22px;
+    background: linear-gradient(160deg, rgba(255,255,255,0.07), rgba(255,255,255,0.015));
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    text-align: start;
+    transform-style: preserve-3d;
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.35s;
+    will-change: transform;
+  }
+  .card::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 0%), rgba(251, 231, 198, 0.14), transparent 45%);
+    opacity: 0; transition: opacity 0.35s;
+  }
+  .card:hover { border-color: rgba(251, 231, 198, 0.3); }
+  .card:hover::before { opacity: 1; }
+  .card .icon {
+    width: 38px; height: 38px; border-radius: 12px;
+    display: grid; place-items: center;
+    background: linear-gradient(135deg, rgba(251,231,198,0.18), rgba(234,167,196,0.12));
+    border: 1px solid rgba(251, 231, 198, 0.22);
+    margin-bottom: 18px;
+  }
+  .card .icon svg { width: 18px; height: 18px; }
+  .card h3 {
+    font-family: var(--serif); font-weight: 500;
+    font-size: 1.55rem; line-height: 1.1; color: var(--ink);
+  }
+  .card .redacted {
+    display: block; margin-top: 10px;
+    font-size: 0.9rem; line-height: 1.5; color: var(--muted);
+    filter: blur(5px);
+    transition: filter 0.6s ease;
+    user-select: none;
+  }
+  .card:hover .redacted { filter: blur(3.4px); }
+  .card .lock {
+    position: absolute; top: 22px; inset-inline-end: 20px;
+    font: 500 0.62rem/1 var(--sans); letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--faint);
+  }
+
+  footer {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    font-size: 0.78rem; color: var(--faint); letter-spacing: 0.04em;
+  }
+  footer .domain { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1rem; letter-spacing: 0.08em; color: var(--muted); direction: ltr; }
+
+  /* ---------- Reveal ---------- */
+  .reveal { opacity: 0; transform: translateY(18px); animation: fadeUp 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; animation-delay: var(--d, 0s); }
+  @keyframes fadeUp { to { opacity: 1; transform: none; } }
+  [data-i18n] { transition: opacity 0.25s ease; }
+  .swapping [data-i18n] { opacity: 0; }
+
+  @media (max-width: 720px) {
+    .teasers { grid-template-columns: 1fr; max-width: 420px; }
+    .card { padding: 22px 20px; }
+    .langs button { padding: 7px 10px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="aurora" aria-hidden="true">
+    <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div>
+  </div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <canvas id="sparkles" aria-hidden="true"></canvas>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <div class="page">
+    <header class="reveal" style="--d:0.1s">
+      <a class="brand" href="/" aria-label="Glamly">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe7c6"/><stop offset="1" stop-color="#eaa7c4"/></linearGradient></defs><path d="M12 1.5 Q13.2 10.8 22.5 12 Q13.2 13.2 12 22.5 Q10.8 13.2 1.5 12 Q10.8 10.8 12 1.5Z" fill="url(#lg)"/></svg>
+        Glamly
+      </a>
+      <div class="langs" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="es" aria-pressed="false">ES</button>
+        <button type="button" data-lang="he" aria-pressed="false">עב</button>
+      </div>
+    </header>
+
+    <main>
+      <div class="eyebrow reveal" style="--d:0.2s">
+        <span class="pulse" aria-hidden="true"></span>
+        <span data-i18n="eyebrow">Coming soon</span>
+      </div>
+
+      <div class="wordmark-wrap">
+        <h1 class="wordmark" id="wordmark" aria-label="Glamly">Glamly</h1>
+        <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0 Q13.4 10.6 24 12 Q13.4 13.4 12 24 Q10.6 13.4 0 12 Q10.6 10.6 12 0Z" fill="#fff6e6"/></svg>
+        <svg class="star small" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0 Q13.4 10.6 24 12 Q13.4 13.4 12 24 Q10.6 13.4 0 12 Q10.6 10.6 12 0Z" fill="#f4c6da"/></svg>
+      </div>
+
+      <p class="headline reveal" style="--d:1.1s" data-i18n="headline">Beauty, booked beautifully.</p>
+      <p class="sub reveal" style="--d:1.3s" data-i18n="sub">A new way to discover the most exquisite beauty and glamour studios is almost here. We're polishing every last detail.</p>
+
+      <div class="launch reveal" style="--d:1.5s" role="status">
+        <div class="launch-label">
+          <span data-i18n="status">Launching soon</span>
+          <span class="dots" aria-hidden="true"><span></span><span></span><span></span></span>
+        </div>
+        <div class="bar" aria-hidden="true"></div>
+      </div>
+
+      <section class="teasers" aria-label="Teasers">
+        <article class="card reveal" style="--d:1.7s">
+          <span class="lock" data-i18n="lock">Soon</span>
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fbe7c6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>
+          </div>
+          <h3 data-i18n="t1">Effortless</h3>
+          <span class="redacted" aria-hidden="true" data-i18n="r1">Everything you love, in a single moment.</span>
+        </article>
+        <article class="card reveal" style="--d:1.85s">
+          <span class="lock" data-i18n="lock">Soon</span>
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fbe7c6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9l4-6Z"/><path d="M2 9h20M12 21 8 9l4-6 4 6-4 12"/></svg>
+          </div>
+          <h3 data-i18n="t2">Exquisite</h3>
+          <span class="redacted" aria-hidden="true" data-i18n="r2">Only the finest, carefully chosen for you.</span>
+        </article>
+        <article class="card reveal" style="--d:2s">
+          <span class="lock" data-i18n="lock">Soon</span>
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fbe7c6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+          </div>
+          <h3 data-i18n="t3">Everywhere</h3>
+          <span class="redacted" aria-hidden="true" data-i18n="r3">Wherever you are, whenever you want it.</span>
+        </article>
+      </section>
+    </main>
+
+    <footer class="reveal" style="--d:2.2s">
+      <span><span data-i18n="rights">© 2026 Glamly. All rights reserved.</span></span>
+      <span class="domain">glamly.cloud</span>
+    </footer>
+  </div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ================= Translations ================= */
+  var I18N = {
+    en: {
+      _title: "Glamly — Coming soon",
+      eyebrow: "Coming soon",
+      headline: "Beauty, booked beautifully.",
+      sub: "A new way to discover the most exquisite beauty and glamour studios is almost here. We're polishing every last detail.",
+      status: "Launching soon",
+      lock: "Soon",
+      t1: "Effortless", r1: "Everything you love, in a single moment.",
+      t2: "Exquisite",  r2: "Only the finest, carefully chosen for you.",
+      t3: "Everywhere", r3: "Wherever you are, whenever you want it.",
+      rights: "© 2026 Glamly. All rights reserved."
+    },
+    es: {
+      _title: "Glamly — Muy pronto",
+      eyebrow: "Muy pronto",
+      headline: "La belleza, reservada con estilo.",
+      sub: "Una nueva forma de descubrir los centros de belleza y glamour más exquisitos está a punto de llegar. Estamos puliendo hasta el último detalle.",
+      status: "Lanzamiento próximo",
+      lock: "Pronto",
+      t1: "Sin esfuerzo", r1: "Todo lo que te encanta, en un solo instante.",
+      t2: "Exquisito",    r2: "Solo lo mejor, elegido con cuidado para ti.",
+      t3: "En todas partes", r3: "Donde estés, cuando tú quieras.",
+      rights: "© 2026 Glamly. Todos los derechos reservados."
+    },
+    he: {
+      _title: "Glamly — בקרוב",
+      eyebrow: "בקרוב",
+      headline: "יופי, בהזמנה מושלמת.",
+      sub: "דרך חדשה לגלות את מכוני היופי והזוהר המובחרים ביותר כמעט כאן. אנחנו מלטשים כל פרט אחרון.",
+      status: "ההשקה מתקרבת",
+      lock: "בקרוב",
+      t1: "בקלות",   r1: "כל מה שאתם אוהבים, ברגע אחד.",
+      t2: "מובחר",   r2: "רק הטוב ביותר, שנבחר בקפידה עבורכם.",
+      t3: "בכל מקום", r3: "איפה שאתם, מתי שתרצו.",
+      rights: "© 2026 Glamly. כל הזכויות שמורות."
+    }
+  };
+  var RTL = { he: true };
+  var root = document.documentElement;
+  var buttons = document.querySelectorAll(".langs button");
+
+  function store(key, val) {
+    try { if (val === undefined) return localStorage.getItem(key); localStorage.setItem(key, val); }
+    catch (e) { return null; }
+  }
+
+  function applyLang(lang, animate) {
+    if (!I18N[lang]) lang = "en";
+    var dict = I18N[lang];
+    var run = function () {
+      root.lang = lang;
+      root.dir = RTL[lang] ? "rtl" : "ltr";
+      document.title = dict._title;
+      document.querySelectorAll("[data-i18n]").forEach(function (el) {
+        var k = el.getAttribute("data-i18n");
+        if (dict[k] != null) el.textContent = dict[k];
+      });
+      buttons.forEach(function (b) {
+        b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false");
+      });
+      document.body.classList.remove("swapping");
+    };
+    if (animate) {
+      document.body.classList.add("swapping");
+      setTimeout(run, 240);
+    } else {
+      run();
+    }
+    store("glamly-lang", lang);
+  }
+
+  function initialLang() {
+    var q = new URLSearchParams(location.search).get("lang");
+    if (q && I18N[q]) return q;
+    var saved = store("glamly-lang");
+    if (saved && I18N[saved]) return saved;
+    var nav = (navigator.languages && navigator.languages[0]) || navigator.language || "en";
+    nav = nav.slice(0, 2).toLowerCase();
+    if (nav === "iw") nav = "he";
+    return I18N[nav] ? nav : "en";
+  }
+
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () { applyLang(b.getAttribute("data-lang"), true); });
+  });
+  applyLang(initialLang(), false);
+
+  /* ================= Wordmark letters ================= */
+  var wm = document.getElementById("wordmark");
+  var word = wm.textContent;
+  wm.textContent = "";
+  word.split("").forEach(function (ch, i) {
+    var s = document.createElement("span");
+    s.className = "ch";
+    s.style.setProperty("--i", i);
+    s.setAttribute("aria-hidden", "true");
+    s.textContent = ch;
+    wm.appendChild(s);
+  });
+
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ================= Cursor glow + card tilt ================= */
+  var glow = document.querySelector(".cursor-glow");
+  var mouse = { x: innerWidth / 2, y: innerHeight / 2, tx: innerWidth / 2, ty: innerHeight / 2 };
+
+  window.addEventListener("pointermove", function (e) {
+    mouse.tx = e.clientX; mouse.ty = e.clientY;
+    if (e.pointerType === "mouse") document.body.classList.add("has-pointer");
+  }, { passive: true });
+
+  document.querySelectorAll(".card").forEach(function (card) {
+    card.addEventListener("pointermove", function (e) {
+      var r = card.getBoundingClientRect();
+      var px = (e.clientX - r.left) / r.width;
+      var py = (e.clientY - r.top) / r.height;
+      card.style.setProperty("--mx", (px * 100) + "%");
+      card.style.setProperty("--my", (py * 100) + "%");
+      if (!reduceMotion) {
+        card.style.transform = "rotateX(" + ((0.5 - py) * 10).toFixed(2) + "deg) rotateY(" + ((px - 0.5) * 12).toFixed(2) + "deg) translateY(-4px)";
+      }
+    });
+    card.addEventListener("pointerleave", function () { card.style.transform = ""; });
+  });
+
+  /* ================= Sparkles canvas ================= */
+  var canvas = document.getElementById("sparkles");
+  var ctx = canvas.getContext("2d");
+  var W = 0, H = 0, DPR = 1;
+  var particles = [];
+  var bursts = [];
+  var COLORS = ["255,246,230", "251,231,198", "232,187,122", "234,167,196", "255,255,255"];
+
+  function rand(a, b) { return a + Math.random() * (b - a); }
+
+  function makeParticle(randomY) {
+    var big = Math.random() < 0.12;
+    return {
+      x: rand(0, W),
+      y: randomY ? rand(0, H) : H + rand(5, 40),
+      r: big ? rand(2.6, 4.6) : rand(0.5, 1.6),
+      star: big,
+      vy: rand(6, 22),
+      sway: rand(0.2, 0.9),
+      wf: rand(0.3, 1.1),
+      tw: rand(0.8, 2.6),
+      ph: rand(0, Math.PI * 2),
+      a: big ? rand(0.55, 0.95) : rand(0.25, 0.75),
+      depth: rand(0.2, 1),
+      rot: rand(0, Math.PI),
+      c: COLORS[(Math.random() * COLORS.length) | 0]
+    };
+  }
+
+  function resize() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    canvas.width = W * DPR; canvas.height = H * DPR;
+    canvas.style.width = W + "px"; canvas.style.height = H + "px";
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    var target = Math.round(Math.min(160, (W * H) / 9000));
+    while (particles.length < target) particles.push(makeParticle(true));
+    particles.length = target;
+  }
+
+  function drawStar(x, y, r, rot) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rot);
+    ctx.beginPath();
+    ctx.moveTo(0, -r * 2.4);
+    ctx.quadraticCurveTo(0, 0, r * 2.4, 0);
+    ctx.quadraticCurveTo(0, 0, 0, r * 2.4);
+    ctx.quadraticCurveTo(0, 0, -r * 2.4, 0);
+    ctx.quadraticCurveTo(0, 0, 0, -r * 2.4);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function burst(x, y) {
+    var n = 26;
+    for (var i = 0; i < n; i++) {
+      var ang = (Math.PI * 2 * i) / n + rand(-0.2, 0.2);
+      var sp = rand(60, 260);
+      bursts.push({
+        x: x, y: y,
+        vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp,
+        r: rand(1, 3.2), life: 1, decay: rand(0.8, 1.5),
+        star: Math.random() < 0.5, rot: rand(0, Math.PI),
+        c: COLORS[(Math.random() * COLORS.length) | 0]
+      });
+    }
+  }
+  window.addEventListener("click", function (e) {
+    if (reduceMotion) return;
+    if (e.target.closest("button, a")) return;
+    burst(e.clientX, e.clientY);
+  });
+
+  var last = performance.now();
+  function frame(now) {
+    var dt = Math.min((now - last) / 1000, 0.05);
+    last = now;
+    var t = now / 1000;
+
+    mouse.x += (mouse.tx - mouse.x) * 0.12;
+    mouse.y += (mouse.ty - mouse.y) * 0.12;
+    glow.style.transform = "translate3d(" + mouse.x + "px," + mouse.y + "px,0)";
+
+    ctx.clearRect(0, 0, W, H);
+    ctx.globalCompositeOperation = "lighter";
+
+    var ox = (mouse.x - W / 2), oy = (mouse.y - H / 2);
+
+    for (var i = 0; i < particles.length; i++) {
+      var p = particles[i];
+      p.y -= p.vy * dt;
+      p.x += Math.sin(t * p.wf + p.ph) * p.sway * dt * 20;
+      p.rot += dt * 0.4;
+      if (p.y < -20) { particles[i] = makeParticle(false); continue; }
+
+      var tw = 0.5 + 0.5 * Math.sin(t * p.tw + p.ph);
+      var alpha = p.a * (0.35 + 0.65 * tw);
+      var x = p.x - ox * p.depth * 0.025;
+      var y = p.y - oy * p.depth * 0.025;
+
+      if (p.star) {
+        ctx.fillStyle = "rgba(" + p.c + "," + alpha + ")";
+        drawStar(x, y, p.r * (0.7 + 0.3 * tw), p.rot);
+        var halo = ctx.createRadialGradient(x, y, 0, x, y, p.r * 6);
+        halo.addColorStop(0, "rgba(" + p.c + "," + (alpha * 0.22) + ")");
+        halo.addColorStop(1, "rgba(" + p.c + ",0)");
+        ctx.fillStyle = halo;
+        ctx.beginPath(); ctx.arc(x, y, p.r * 6, 0, Math.PI * 2); ctx.fill();
+      } else {
+        ctx.fillStyle = "rgba(" + p.c + "," + alpha + ")";
+        ctx.beginPath(); ctx.arc(x, y, p.r, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    for (var j = bursts.length - 1; j >= 0; j--) {
+      var b = bursts[j];
+      b.life -= b.decay * dt;
+      if (b.life <= 0) { bursts.splice(j, 1); continue; }
+      b.vx *= 0.94; b.vy = b.vy * 0.94 + 30 * dt;
+      b.x += b.vx * dt; b.y += b.vy * dt; b.rot += dt * 3;
+      ctx.fillStyle = "rgba(" + b.c + "," + Math.max(b.life, 0) + ")";
+      if (b.star) drawStar(b.x, b.y, b.r * b.life, b.rot);
+      else { ctx.beginPath(); ctx.arc(b.x, b.y, b.r * b.life, 0, Math.PI * 2); ctx.fill(); }
+    }
+
+    ctx.globalCompositeOperation = "source-over";
+    requestAnimationFrame(frame);
+  }
+
+  window.addEventListener("resize", resize);
+  resize();
+
+  if (reduceMotion) {
+    ctx.globalCompositeOperation = "lighter";
+    particles.forEach(function (p) {
+      ctx.fillStyle = "rgba(" + p.c + "," + p.a + ")";
+      if (p.star) drawStar(p.x, p.y, p.r, p.rot);
+      else { ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill(); }
+    });
+  } else {
+    requestAnimationFrame(frame);
+  }
+})();
+</script>
+</body>
+</html>
